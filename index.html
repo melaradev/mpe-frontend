@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Explorador de Archivos</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f8f9fa;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 0.5rem 0;
+    }
+    a {
+      text-decoration: none;
+      color: #0366d6;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .section-title {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Explorador de archivos</h1>
+
+  <div>
+    <div class="section-title">Flujo Contractor</div>
+    <ul id="contractor-list"></ul>
+  </div>
+
+  <div>
+    <div class="section-title">Flujo Postulante</div>
+    <ul id="postulante-list"></ul>
+  </div>
+
+  <script>
+    const contractorFiles = [
+      "anuncios.html",
+      "exito-gratis.html",
+      "exito-pro.html",
+      "modal.html",
+      "plans-pro.html",
+      "plans.html",
+      "postulaciones.html",
+      "reclutador.html",
+    ];
+
+    const postulanteFiles = [
+      "mfe_exito_postulacion_basica.html",
+      "mfe_postulacion-pro.html",
+      "mfe_subirCV-500kb.html",
+      "mfe_subirCV.html",
+      "mfe_upgrade-pro.html",
+      "modal.html",
+      "subirCV-pro.html",
+    ];
+
+    function renderList(containerId, files, basePath = "") {
+      const list = document.getElementById(containerId);
+      files.forEach(file => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = basePath + file;
+        a.textContent = file;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    }
+
+    renderList("contractor-list", contractorFiles, "flujo-contractor/");
+    renderList("postulante-list", postulanteFiles, "flujo-postulante/");
+  </script>
+</body>
+</html>
