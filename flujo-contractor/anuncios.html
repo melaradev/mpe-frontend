@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planes mi futuro empleo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <style>
+      .bg-purple {
+        background: linear-gradient(90deg, #8d49f7 0%, #6b53ff 100%);
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      a,
+      label,
+      span,
+      button,
+      p,
+      li {
+        font-family: "Mulish", sans-serif;
+      }
+      .rounded-12 {
+        border-radius: 12px;
+      }
+      .card-plan {
+        border-color: #a788ff !important;
+        height: 100%;
+      }
+      .selected {
+        border-width: 3px !important; /* Grosor del borde */
+        border-color: #7b4efb !important; /* Color opcional */
+      }
+      .btn-full {
+        width: 100% !important;
+        height: 46px;
+        font-size: 16px;
+      }
+      .btn-danger {
+        background: linear-gradient(90deg, #8d49f7 0%, #6b53ff 100%);
+        border-color: #8d49f7;
+        border-radius: 4px;
+        margin: 0;
+      }
+
+      .btn-danger-ligth {
+        background: white;
+        border-color: #7b4efb;
+        border-width: 1px;
+        color: #7b4efb;
+        border-radius: 4px;
+        margin: 0;
+        outline: none;
+      }
+      .btn-danger-ligth:hover {
+        background-color: #7b4efb;
+        color: white;
+        transition-duration: 0.7s;
+      }
+      .oferta_rect {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 5px;
+    flex: none;
+    order: 1;
+    align-self: stretch;
+    flex-grow: 0;
+    margin-bottom: 30px;
+    @media (max-width: 768px) {
+        padding: 7px;
+    }
+}
+a {
+    text-decoration: none;
+}
+.violet_base {
+          color: #7b4efb;
+        }
+        .text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+  }
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    @media (max-width:768px) {
+        font-size: 0.75rem;
+      line-height: 1rem;
+    }
+  }
+  .oferta_guion {
+    display: inline-block;
+    width: 10px;
+    height: 1px;
+    background: #6C757D;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+    margin: 5px;
+}
+.line-separator {
+    display: inline-block;
+    width: 8px;
+    height: 1px;
+    background-color: #6C757D;
+}
+
+.btn-share {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    right: 2%;
+    background-color: #F2F2F2;
+}
+
+.modal{
+    top: 20%;
+}
+
+.btn-close{
+    box-shadow: none;
+    border: none;
+    outline: none;
+}
+
+.modal-body .icons{
+    margin: 15px 0px 20px 0px;
+}
+
+.modal-body .icons a{
+    text-decoration: none;
+    border: 1px solid transparent;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.modal-body .icons a:nth-child(1){
+    color: #1877F2;
+    border-color: #B7D4FB;
+}
+
+.modal-body .icons a:nth-child(1):hover{
+    background-color: #1877F2;
+    color: #fff;
+}
+
+.modal-body .icons a:nth-child(2){
+    color: #46C1F6;
+    border-color: #b6e7fc;
+}
+
+.modal-body .icons a:nth-child(2):hover{
+    background-color: #46C1F6;
+    color: #fff;
+}
+
+.modal-body .icons a:nth-child(3){
+    color: #e1306c;
+    border-color: #f5bccf;
+}
+
+.modal-body .icons a:nth-child(3):hover{
+    background-color: #e1306c;
+    color: #fff;
+}
+
+.modal-body .icons a:nth-child(4){
+    color: #25d366;
+    border-color: #bef4d2;
+}
+
+.modal-body .icons a:nth-child(4):hover{
+    background-color: #25d366;
+    color: #fff;
+}
+
+
+.modal-body .icons a:nth-child(5){
+    color: #0088cc;
+    border-color: #b3e6ff;
+}
+
+.modal-body .icons a:nth-child(5):hover{
+    background-color: #0088cc;
+    color: #fff;
+}
+
+.modal-body .icons a:hover{
+    border-color: transparent;
+}
+
+.modal-body .icons a span{
+    transition: all 0.09s ease-in-out;
+}
+
+.modal-body .icons a:hover span{
+    transform: scaleX(1.1);
+}
+
+.modal-body .field{
+    margin: 15px 0px -5px 0px;
+    height: 45px;
+    border: 1px solid #dfdfdf;
+    border-radius: 5px;
+    padding: 0 5px;
+}
+
+.modal-body .field.active{
+    border-color: #7d2ae8;
+}
+
+.field span{
+    width: 50px;
+    font-size: 1.1rem;
+}
+
+.field.active span{
+    color: #7d2ae8;
+}
+
+.field input{
+    border: none;
+    outline: none;
+    font-size: 0.89rem;
+    width: 100%;
+    height: 100%;
+}
+
+.field button{
+    padding: 5px 16px;
+    color: #fff;
+    background: #7d2ae8;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+@media (max-width: 330px) {
+    .modal-body .icons a{
+        margin-right: 15px;
+        width: 35px;
+        height: 35px;
+    }
+}
+
+.active-news {
+    border: 1.5px solid #7B4EFB;
+    border-left-width: 5px;
+} 
+
+    </style>
+    <section class="text-center">
+      <div class="container">
+        <div class="row my-5">
+          <div class="col-sm-12 col-md-4 col-lg-3 mb-4"></div>
+          <div class="col-sm-12 col-md-8 col-lg-9 ">
+            <div class="row px-2 px-lg-0">
+              <div class="col-12 box_ofertas position-relative">
+              
+                  <div class="row gx-20 oferta_rect">
+                    <div
+                      class="col-sm-12 col-md-7 col-lg-7 col-xl-8 text-start ps-1"
+                    >
+                      <div class="row">
+                        <div class="col-auto d-flex d-lg-block gap-2">
+                          <img
+                            class="object-fit-cover border rounded"
+                            src="https://sv.mifuturoempleo.com/images/empresa.svg"
+                          />
+                          <h2 class="fs-4 fw-bolder violet_base d-block d-lg-none">
+                            Auxiliar Administrativo Contable
+                          </h2>
+                        </div>
+                        <div class="col d-flex d-lg-none mt-3">
+                            <div class="col d-flex gap-2 justify-content-start align-items-center">
+                                <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder text-sm">
+                                    <i class="bi bi-lightning-charge-fill"></i> Destacado
+                                </span>
+                                <p class="text-sm fw-bolder mb-0 text-dark d-flex justify-content-center align-items-center">Coca Cola Company <span class="line-separator mx-2 my-auto"></span> <span class="fw-normal mb-0 text-secondary">Publicado hoy</span></p>
+                              </div>
+                        </div>
+                        <div class="col d-none d-lg-grid">
+                          <div class="row">
+                            <h2 class="fs-4 fw-bolder violet_base">
+                              Auxiliar Administrativo Contable
+                            </h2>
+                          </div>
+                          <div class="col d-flex gap-2 justify-content-start align-items-center">
+                            <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder text-sm">
+                                <i class="bi bi-lightning-charge-fill"></i> Destacado
+                            </span>
+                            <p class="text-sm fw-bolder mb-0 text-dark d-flex justify-content-center align-items-center">Coca Cola Company <span class="line-separator mx-2 my-auto"></span> <span class="fw-normal mb-0 text-secondary">Publicado hoy</span></p>
+                          </div>
+                          
+                          
+                            <div class="col my-2 d-none d-lg-block">
+                                <p class="text-sm text-secondary fw-normal mb-0">
+                                    REQUISITOS: - Escolaridad: Bachiller Contable -
+                              Experiencia en elaboración de ruta de mensajeria
+                              FUNCIONES: - Elaboración de facturación - Control
+                              y validación de facturación fija mensual - Orden y
+                              envio...
+                                </p>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="col-sm-12 col-md-5 col-lg-5 col-xl-4 mt-3 mt-lg-0"
+                    >
+                      
+                        
+                          <p class="fw-normal text-sm text-secondary text-start"><i class="bi bi-map me-3"></i><span class="d-inline-block d-lg-none fw-bold">Lugar: </span> Rosario Santa Fé</p>
+                          <p class="fw-normal text-sm text-secondary text-start"><i class="bi bi-buildings me-3"></i><span class="d-inline-block d-lg-none fw-bold">Modalidad: </span> Presencial</p>
+                          <p class="fw-normal text-sm text-secondary text-start"><i class="bi bi-people me-3"></i>Vacantes (2)</p>
+                        
+                      
+                    </div>
+                    
+                        <button type="button" class="btn btn-share position-absolute top-1 " data-bs-toggle="modal" data-bs-target="#myModel" id="shareBtn" data-bs-placement="top">
+                            <i class="bi bi-share mb-0"></i>
+                        </button>
+                       
+                    
+                  </div>
+                
+              </div>
+              
+         
+            <div class="col-12 box_ofertas position-relative">
+                <div class="row gx-20 oferta_rect active-news">
+                    <div
+                      class="col-sm-12 col-md-7 col-lg-7 col-xl-8 text-start ps-1"
+                    >
+                      <div class="row">
+                        <div class="col-auto d-flex d-lg-block gap-2">
+                          <img
+                            class="object-fit-cover border rounded"
+                            src="https://sv.mifuturoempleo.com/images/empresa.svg"
+                          />
+                          <h2 class="fs-4 fw-bolder violet_base d-block d-lg-none">
+                            Auxiliar Administrativo Contable
+                          </h2>
+                        </div>
+                        <div class="col d-flex d-lg-none mt-3">
+                            <div class="col d-flex gap-2 justify-content-start align-items-center">
+                                <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder text-sm">
+                                    <i class="bi bi-lightning-charge-fill"></i> Destacado
+                                </span>
+                                <p class="text-sm fw-bolder mb-0 text-dark d-flex justify-content-center align-items-center">Coca Cola Company <span class="line-separator mx-2 my-auto"></span> <span class="fw-normal mb-0 text-secondary">Publicado hoy</span></p>
+                              </div>
+                        </div>
+                        <div class="col d-none d-lg-grid">
+                          <div class="row">
+                            <h2 class="fs-4 fw-bolder violet_base">
+                              Auxiliar Administrativo Contable
+                            </h2>
+                          </div>
+                          <div class="col d-flex gap-2 justify-content-start align-items-center">
+                            <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder text-sm">
+                                <i class="bi bi-lightning-charge-fill"></i> Destacado
+                            </span>
+                            <p class="text-sm fw-bolder mb-0 text-dark d-flex justify-content-center align-items-center">Coca Cola Company <span class="line-separator mx-2 my-auto"></span> <span class="fw-normal mb-0 text-secondary">Publicado hoy</span></p>
+                          </div>
+                          
+                          
+                            <div class="col my-2 d-none d-lg-block">
+                                <p class="text-sm text-secondary fw-normal mb-0">
+                                    REQUISITOS: - Escolaridad: Bachiller Contable -
+                              Experiencia en elaboración de ruta de mensajeria
+                              FUNCIONES: - Elaboración de facturación - Control
+                              y validación de facturación fija mensual - Orden y
+                              envio...
+                                </p>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="col-sm-12 col-md-5 col-lg-5 col-xl-4 mt-3 mt-lg-0"
+                    >
+                      
+                        
+                          <p class="fw-normal text-sm text-secondary text-start"><i class="bi bi-map me-3"></i><span class="d-inline-block d-lg-none fw-bold">Lugar: </span> Rosario Santa Fé</p>
+                          <p class="fw-normal text-sm text-secondary text-start"><i class="bi bi-buildings me-3"></i><span class="d-inline-block d-lg-none fw-bold">Modalidad: </span> Presencial</p>
+                          <p class="fw-normal text-sm text-secondary text-start"><i class="bi bi-people me-3"></i>Vacantes (2)</p>
+                        
+                      
+                    </div>
+                    
+                        <button type="button" class="btn btn-share position-absolute top-1 " data-bs-toggle="modal" data-bs-target="#myModel" id="shareBtn" data-bs-placement="top">
+                            <i class="bi bi-share mb-0"></i>
+                        </button>
+                    
+                  </div>
+              
+              
+            </div>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="myModel" tabindex="-1" aria-labelledby="myModelLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-dark" id="myModelLabel">Compartir anuncio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                
+                    <div class="d-flex align-items-center justify-content-center icons">                
+                        <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-facebook"></i>
+                        </a>                
+                        <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-twitter"></i>
+                        </a>                
+                        <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-instagram"></i>
+                        </a>                
+                        <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-whatsapp"></i>
+                        </a>                
+                        <a href="#" class="fs-5 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                    <p class="text-center fs-6 text-dark">O copia el vínculo</p>
+                    <div class="field d-flex align-items-center justify-content-between">
+                        <i class="bi bi-link-45deg text-center"></i>
+                        <input type="text" value="some.com/share">
+                        <button>Copiar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 
+    SCRIPTS
+    -->
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+        document.addEventListener('DOMContentLoaded',function(e){
+            let field = document.querySelector('.field');
+            let input = document.querySelector('input');
+            let copyBtn = document.querySelector('.field button');
+
+            copyBtn.onclick = () =>{
+                input.select();
+                if(document.execCommand("copy")){
+                    field.classList.add('active');
+                    copyBtn.innerText = 'Copied';
+                    setTimeout(()=>{
+                        field.classList.remove('active');
+                        copyBtn.innerText = 'Copy';
+                    },3500)
+                }
+            }
+        })
+    </script>
+  </body>
+</html>

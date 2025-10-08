@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+    <title>Subir CV MiFuturoEmpleo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body class="cv-upload-body">
+    <style>
+      .cv-upload-body {
+            --primary-gradient: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
+            --primary-color: #8D49F7;
+            --border-color: #A788FF;
+            --selected-border: #7B4EFB;
+            --light-bg: #F8F9FA;
+            --divider-color: #D9D9D9;
+            --warning-bg: #f8d7da;
+            --warning-text: #721C24;
+            --pro-bg: #fff3cd;
+        }
+        .bg-purple {
+            background: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
+        }
+        h1, h2, h3, h4, h5, a, label, span, button, p, li {
+            font-family: "Mulish", sans-serif;
+        }
+        .rounded-12 {
+            border-radius: 12px;
+        }
+        .card-plan {
+            border-color: #A788FF!important;
+            height: 100%;
+        }
+        .selected {
+            border-width: 3px !important; /* Grosor del borde */
+            border-color: #7B4EFB !important; /* Color opcional */
+        }
+        .btn-full {
+            width: 100% !important;
+            height: 46px;
+            font-size: 16px;
+        }
+        .btn-danger {
+            background: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
+            border-color: #8D49F7;
+            border-radius: 4px;
+            margin: 0;
+        }
+
+        .btn-danger-ligth {
+        background: white;
+        border-color: #7b4efb;
+        border-width: 1px;
+        color: #7b4efb;
+        border-radius: 4px;
+        margin: 0;
+        outline: none;
+      }
+      .btn-danger-ligth:hover {
+        background-color: #7b4efb;
+        color: white;
+        transition-duration: 0.7s;
+      }
+      
+      /* Padding general para todo el body */
+      .custom-body {
+        padding: 0;
+      }
+      
+      /* Ajustes responsivos para textos */
+      .responsive-title {
+        font-size: 1.5rem; /* fs-2 por defecto */
+      }
+      
+      .responsive-subtitle {
+        font-size: 1.25rem; /* fs-4 por defecto */
+      }
+      
+      .responsive-text {
+        font-size: 1rem; /* fs-6 por defecto */
+      }
+      
+      /* Imagen responsive */
+      .company-logo {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+      }
+      
+      /* Media queries para tamaños de pantalla */
+      @media (min-width: 768px) {
+        .responsive-title {
+          font-size: 1.75rem; /* fs-2 en desktop */
+        }
+        
+        .responsive-subtitle {
+          font-size: 1.5rem; /* fs-3 en desktop */
+        }
+        
+        .responsive-text {
+          font-size: 1rem; /* Mantiene fs-6 en desktop */
+        }
+        
+        .company-logo {
+          width: 100px;
+          height: 100px;
+        }
+      }
+      
+      @media (min-width: 992px) {
+        .responsive-title {
+          font-size: 2rem; /* Más grande en pantallas grandes */
+        }
+      }
+      
+      /* Ajustes de padding para móvil */
+      @media (max-width: 767.98px) {
+        .container {
+          padding-left: 0rem;
+          padding-right: 0rem;
+        }
+        
+        .mobile-padding {
+          padding: 1rem 0;
+        }
+        
+        .company-logo {
+          width: 60px;
+          height: 60px;
+        }
+      }
+
+      .cv-pro-promotion {
+            background-color: var(--pro-bg);
+            padding: 12px 16px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .pro-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: 800;
+            font-size: 0.875rem;
+            margin-left: 2px;
+            margin-right: 4px;
+        }
+
+        .ad-container {
+            border: 2px solid #7c3aed;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+        
+        .custom-radio {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .custom-radio:checked {
+            accent-color: #7c3aed;
+        }
+        
+        .badge-gratis {
+            background-color: #2c3e50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        
+        .main-text {
+            color: #555;
+            font-size: 1rem;
+            display: inline;
+        }
+
+        @media (max-width: 600px) {
+            .ad-container {
+                padding: 20px;
+            }
+            
+            .badge-gratis {
+                font-size: 0.875rem;
+                padding: 4px 8px;
+            }
+            
+            .main-text {
+                font-size: 0.875rem;
+            }
+        }
+        
+      
+    </style>
+    <section class="text-center bg-purple mobile-padding">
+        <div class="container">
+          
+            <div class="row py-lg-5 py-3">
+                <div class="col-lg-6 col-md-8 mx-auto">
+                    <h1 class="text-white fw-bolder mb-0 responsive-title">Selecciona tu Currículum</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container py-lg-4 py-2">
+        <div class="row justify-content-center px-4">
+          <div class="cv-pro-promotion mt-3">
+                            Postulación 
+                            <span class="pro-badge">
+                                <i class="bi bi-lightning-charge-fill"></i> Pro
+                            </span>  
+                           
+                        </div>
+            <div class="col-md-10 bg-white rounded-12 p-3 p-lg-4 d-flex align-items-center gap-3 mb-4 mt-4 border">
+                    <img src="https://www.cocacolaep.com/assets/legacy-assets/Uploads/resources/Coca-Cola-1210.jpg" alt="Logo empresa" class="rounded company-logo">
+                    
+                    <div class="vr d-md-flex" style="background-color: #D9D9D9; height: 60px; width: 2px;"></div>
+                    
+                    <div class="w-100">
+                        <h4 class="mb-1 fw-bolder responsive-subtitle" style="color: #8D49F7;">Consultor de impuestos & servicios legales - Business Tax</h4>
+                        <small class="text-muted responsive-text"><strong>Coca Cola Company</strong> - Publicado hoy</small>
+                    </div>
+                </div>
+            <div class="col d-flex flex-column justify-content-center align-items-center px-0">
+                <div class="container text-center">
+                    <!-- Texto superior -->
+                    <p class="text-muted mb-4 responsive-text">Aplica a la oferta de empleo.</p>
+                  
+                    <!-- CV seleccionado y botón -->
+                    <div class="d-flex flex-column justify-content-center align-items-center gap-3">
+                        <div class="d-flex flex-column flex-lg-row justify-content-center align-items-center gap-3 w-100">
+                            <!-- CV seleccionado -->
+                            <div class="d-flex px-4 py-2 justify-content-between align-items-center" style="background-color: #D1FADF; color: #027A48; max-width: 390px; width: 100%;">
+                                <span class="responsive-text">CV Productor audiovisual.pdf</span>
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                            
+                            <!-- Botón para cambiar CV -->
+                            <button class="btn btn-danger-ligth px-4 responsive-text" style="max-width: 390px; width: 100%;">
+                                Cambiar CV
+                            </button>
+                        </div>
+                        
+                        <!-- Botón Aplicar --><div class="ad-container">
+        <input type="radio" name="cv-review" class="custom-radio" id="jobleads-option">
+        
+        <div class="mb-3">
+            <span class="badge-gratis">Gratis</span>
+            <span class="main-text">Quiero una revisión de mi CV con JobLeads</span>
+        </div>
+        <div class="w-100">
+          <img class="mw-100" src="./images/banner.png" alt="">
+        </div>
+        
+        
+    </div>
+                       <div class="w-100 mt-lg-0">
+                            <button class="btn fw-bold btn-danger justify-content-center align-items-center gap-2 responsive-text w-100" style="width: 100%; max-width: 390px;">    
+                                Aplicar
+                            </button>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+             
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

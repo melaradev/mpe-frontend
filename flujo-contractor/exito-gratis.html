@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes mi futuro empleo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <style>
+        .bg-purple {
+            background: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
+        }
+        h1, h2, h3, h4, h5, a, label, span, button, p, li {
+            font-family: "Mulish", sans-serif;
+        }
+        .rounded-12 {
+            border-radius: 12px;
+        }
+        .card-plan {
+            border-color: #A788FF!important;
+            height: 100%;
+        }
+        .selected {
+            border-width: 3px !important; /* Grosor del borde */
+            border-color: #7B4EFB !important; /* Color opcional */
+        }
+        .btn-full {
+            width: 100% !important;
+            height: 46px;
+            font-size: 16px;
+        }
+        .btn-danger {
+            background: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
+            border-color: #8D49F7;
+            border-radius: 4px;
+            margin: 0;
+        }
+
+        .btn-danger-ligth {
+        background: white;
+        border-color: #7b4efb;
+        border-width: 1px;
+        color: #7b4efb;
+        border-radius: 4px;
+        margin: 0;
+        outline: none;
+      }
+      .btn-danger-ligth:hover {
+        background-color: #7b4efb;
+        color: white;
+        transition-duration: 0.7s;
+      }
+
+      .text-900 {
+        font-weight: 900;
+      }
+
+      .rounded-12-l{
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+
+        @media (max-width: 768px) {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px; 
+            border-bottom-left-radius: 0px;
+        }
+      }
+    </style>
+    <section class="text-center bg-purple">
+        <div class="container">
+            <div class="row py-lg-5 py-4">
+                <div class="col-lg-6 col-md-8 mx-auto">
+                    <h1 class="text-white fs-2 fw-bolder mb-0">¡Todo listo! </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items ">
+                <img class="mx-auto" src="./images/exito-gratis.svg" alt="">
+                <h3 class=" fw-semibold text-center text-dark mt-4">Tu oferta de empleo básica ha sido publicada</h3>
+
+                <div class="d-flex w-100 justify-content-between align-items-center gap-4 mt-4">
+                    
+                        <button class="btn-danger-ligth py-2 w-100">
+                            Ir al panel
+                          </button>
+                        <button class="btn fw-bold btn-danger w-100 d-flex justify-content-center align-items-center gap-2">
+                            
+                            Publicar otra
+                        </button>
+                     
+                </div>
+            </div>
+
+            <div class="col-md-12 mt-5 bg-light rounded-12 py-4 px-4">
+                <h2 class=" text-900 fs-1 text-center text-dark">¡Destaca tu oferta con Pro! </h2>
+                <p class="fs-4 text-dark text-center fw-semibold mt-4">Aumenta la visibilidad y no pierdas ningún CV de tus candidatos.</p>
+                <div class="col-md-8 mx-auto mt-5">
+                    <div class="border border-1 card-plan rounded-12  selectable-col d-flex flex-wrap">
+                        <div class="px-4 py-4 col-md-6 rounded-12-l " style="background-color: #F1ECFF;">
+                            <div class="d-flex justify-content-between">
+                            <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder fs-6">
+                                <i class="bi bi-lightning-charge-fill"></i> Pro
+                            </span>
+                            
+                        </div>
+                        <h2 class="fs-3 text-dark fw-bolder mt-3">Oferta Pro</h2>
+                        <p class="fs-6 fw-light text-dark">Impulsa tu oferta, alcanzado más visibilidad y sin perder ni un solo CV.</p>
+                        <h3 class="fs-3 text-dark fw-bolder mt-3">$10.00</h3>
+                        <button class="btn fw-bold btn-danger d-flex justify-content-center align-items-center gap-2 px-4 mt-2">
+                            
+                            Seleccionar
+                        </button>
+                        </div>
+                        <div class="px-4 py-4 col-md-6">
+                            <ul class="d-flex flex-column gap-2">
+                                <li class="fs-6 fw-light text-dark">Vigencia de 60 días</li>
+                                <li class="fs-6 fw-light text-dark fw-bolder">Acceso a todas postulaciones</li>
+                                <li class="fs-6 fw-light text-dark">Ubicación destacada</li>
+                                <li class="fs-6 fw-light text-dark">Tiempo de revisión ilimitado</li>
+                                <li class="fs-6 fw-light text-dark">Logo corporativo</li>
+                                <li class="fs-6 fw-light text-dark">Publicación confidencial</li>
+                                <li class="fs-6 fw-light text-dark">Acceso a expectativa laboral</li>
+                                <li class="fs-6 fw-light text-dark">Filtrar CVs inscritos</li>
+                                <li class="fs-6 fw-light text-dark">Editar oferta</li>
+                                <li class="fs-6 fw-light text-dark">Renovar vigencia de oferta</li>
+                                
+                            </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- 
+    SCRIPTS
+    --> 
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+    <title>Subir CV MiFuturoEmpleo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body class="cv-upload-body">
+    <style>
+        /* Variables y configuraciones generales */
+        .cv-upload-body {
+            --primary-gradient: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
+            --primary-color: #8D49F7;
+            --border-color: #A788FF;
+            --selected-border: #7B4EFB;
+            --light-bg: #F8F9FA;
+            --divider-color: #D9D9D9;
+            --warning-bg: #f8d7da;
+            --warning-text: #721C24;
+            --pro-bg: #fff3cd;
+        }
+
+        h1, h2, h3, h4, h5, a, label, span, button, p, li {
+            font-family: "Mulish", sans-serif;
+        }
+
+        /* Componente: Header con gradiente */
+        .cv-upload-header {
+            background: var(--primary-gradient);
+        }
+
+        .cv-upload-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* Componente: Tarjeta de empresa */
+        .company-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .company-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .company-divider {
+            background-color: var(--divider-color);
+            height: 60px;
+            width: 2px;
+        }
+
+        .job-title {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .company-info {
+            font-size: 1rem;
+        }
+
+        /* Componente: Área de carga de CV */
+        .cv-upload-area {
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            max-width: 900px;
+        }
+
+        .cv-file-info {
+            background-color: var(--warning-bg);
+            padding: 12px 16px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .cv-file-name {
+            color: var(--warning-text);
+            font-weight: 500;
+        }
+
+        .cv-warning-message {
+            color: #7c1c1c;
+            font-weight: 250;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cv-pro-promotion {
+            background-color: var(--pro-bg);
+            padding: 12px 16px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .pro-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: 800;
+            font-size: 0.875rem;
+            margin-left: 2px;
+            margin-right: 4px;
+        }
+
+        .upgrade-pro-btn {
+            background: var(--primary-gradient);
+            border: none;
+            width: 320px;
+            height: 40px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        /* Utilidades generales */
+        .rounded-12 {
+            border-radius: 12px;
+        }
+
+        .btn-full {
+            width: 100%;
+            height: 46px;
+            font-size: 16px;
+        }
+
+        .btn-primary-gradient {
+            background: var(--primary-gradient);
+            border-color: var(--primary-color);
+            border-radius: 4px;
+            margin: 0;
+        }
+
+        .btn-outline-primary-custom {
+            background: white;
+            border-color: var(--selected-border);
+            border-width: 1px;
+            color: var(--selected-border);
+            border-radius: 4px;
+            margin: 0;
+            outline: none;
+        }
+
+        .btn-outline-primary-custom:hover {
+            background-color: var(--selected-border);
+            color: white;
+            transition-duration: 0.7s;
+        }
+
+        /* Layout de dos columnas para desktop, una para móvil */
+        .cv-file-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .cv-file-item {
+            flex: 1;
+            min-width: 0; /* Para que flex-shrink funcione correctamente */
+        }
+
+        /* Media Queries para Responsive */
+        @media (min-width: 768px) {
+            .cv-upload-title {
+                font-size: 1.75rem;
+            }
+            
+            .job-title {
+                font-size: 1.5rem;
+            }
+            
+            .company-info {
+                font-size: 1rem;
+            }
+            
+            .company-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .cv-file-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .cv-warning-message {
+                text-align: center;
+                justify-content: flex-center;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .cv-upload-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .container {
+                padding-left: 0rem;
+                padding-right: 0rem;
+            }
+            
+            .cv-upload-header .mobile-padding {
+                padding: 1rem 0;
+            }
+            
+            .company-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .cv-file-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .cv-file-item {
+                width: 100%;
+            }
+
+            .cv-warning-message {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .upgrade-pro-btn {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+
+    <!-- Header Section -->
+    <section class="text-center cv-upload-header">
+        <div class="container">
+            <div class="row py-lg-5 py-4 mobile-padding">
+                <div class="col-lg-6 col-md-8 mx-auto">
+                    <h1 class="text-white cv-upload-title mb-0">Selecciona tu Currículum</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="row justify-content-center px-4">
+            <!-- Company Card -->
+            <div class="col-md-10 company-card p-3 p-lg-4 d-flex align-items-center gap-3 mb-4">
+                <img src="https://www.cocacolaep.com/assets/legacy-assets/Uploads/resources/Coca-Cola-1210.jpg" 
+                     alt="Logo empresa" 
+                     class="rounded company-logo">
+                
+                <div class="vr d-md-flex company-divider"></div>
+                
+                <div class="w-100">
+                    <h4 class="mb-1 fw-bolder job-title">Consultor de impuestos & servicios legales - Business Tax</h4>
+                    <small class="text-muted company-info"><strong>Coca Cola Company</strong> - Publicado hoy</small>
+                </div>
+            </div>
+
+            <!-- CV Upload Section -->
+            <div class="col-md-10 d-flex flex-column justify-content-center align-items-center px-0">
+                <div class="container text-center">
+                    <p class="text-muted mb-4 company-info">Aplica a la oferta de empleo.</p>
+                    
+                    <div class="cv-upload-area p-4 mt-4">
+                        <!-- CV File Info - Dos columnas en desktop, una en móvil -->
+                        <div class="cv-file-container">
+                            <div class="cv-file-item">
+                                <div class="cv-file-info">
+                                    <span class="cv-file-name">CV Productor audiovisual.pdf</span>
+                                    <button class="btn btn-link p-0" style="color: var(--warning-text);">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="cv-file-item">
+                                <div class="cv-warning-message">
+                                    Tu currículum es mayor a 500KB
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pro Promotion -->
+                        <div class="cv-pro-promotion">
+                            Pásate a 
+                            <span class="pro-badge">
+                                <i class="bi bi-lightning-charge-fill"></i> Pro
+                            </span>  
+                            y aplica ahora
+                        </div>
+                        
+                        <!-- Upgrade Button -->
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
