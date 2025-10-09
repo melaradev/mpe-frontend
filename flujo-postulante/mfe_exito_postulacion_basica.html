@@ -106,11 +106,24 @@
   opacity: 1;
   transform: scale(1);
 }
+.rounded-12 {
+            border-radius: 12px;
+        }
 
 .title-card {
     border-bottom-left-radius: 0px;
     border-bottom-right-radius: 0px;
 }
+.rounded-12-l{
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+
+        @media (max-width: 768px) {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px; 
+            border-bottom-left-radius: 0px;
+        }
+      }
     </style>
     <section class="text-center bg-purple">
         <div class="container">
@@ -145,7 +158,7 @@
     </div>
 
     <!-- Upsell -->
-    <section class="upsell mx-auto">
+    <section class="upsell mx-auto py-5" style="background-color:#F8F9FA">
       <div class="text-center">
         <h2 class="fw-bold mb-2">¡Aún puedes destacar tu postulación!</h2>
         <p class="text-secondary mb-4">
@@ -153,59 +166,38 @@
         </p>
       </div>
 
-      <div class="row g-3 align-items-stretch">
-        <!-- Col plan -->
-        <div class="col-12 col-lg-6">
-          <div class="plan h-60 border border-1 card-plan rounded-12 selectable-col" style="background-color: #F1ECFF;">
-                      <div class="border border-1 card-plan rounded-12 selectable-col">
-                        <div class="px-4 px-lg-5 py-lg-5 py-4 rounded-12 title-card" style="background-color: #F1ECFF;">
-                          <div class="d-flex justify-content-between customRadio position-relative">
-                            <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder text-sm">
-                              <i class="bi bi-lightning-charge-fill"></i> Pro
-                            </span>
-                        </div>
-                          <h2 class="fs-4 text-dark fw-bolder mt-3">Postulación Pro</h2>
-                          <p class="fs-6 fw-light text-dark">
-                            Mayor oportunidad mejorando la visibilidad de CV.
-                          </p>
-                          <h3 class="fs-3 text-dark fw-bolder mt-3">$3.00</h3>
-                           <a href="#" class="btn fw-bold btn-danger justify-content-center align-items-center gap-2"
-                                style="background: linear-gradient(90deg, #8D49F7 0%, #6B53FF 100%);
-                         border: none;
-                         width: 150px;
-                         height: 40px;
-                         border-radius: 8px;">Seleccionar</a>
-                        </div>
-                      </div>
-        </div>
-    </div>
+     
 
         <!-- Col features -->
-        <div class="col-12 col-lg-6">
-          <div class="plan h-60 border border-1 card-plan rounded-12 selectable-col" style="background-color: #FFFFFF;">
-                <div class="px-4 px-lg-5 py-lg-5 py-4 rounded-12 title-card" style="background-color: #FFFFFF;">
-            <ul class="list-unstyled mb-0">
-              <li class="mb-2 d-flex">
-                <i class="bi bi-dot me-2"></i>
-                <span><strong>Tu postulación</strong>tendrá posición privilegiada</span>
-              </li>
-              <li class="mb-2 d-flex">
-                <i class="bi bi-dot me-2"></i>
-                <span><strong>Te compartimos el correo</strong> del postulador</span>
-              </li>
-              <li class="mb-2 d-flex">
-                <i class="bi bi-dot me-2"></i>
-                <span><strong>Mayor probabilidad</strong> de que tu postulación sea vista y evaluada.</span>
-              </li>
-              <li class="mb-2 d-flex">
-                <i class="bi bi-dot me-2"></i>
-                <span><strong>Tamaño de CV</strong> hasta 10&nbsp;MB máximo</span>
-              </li>
-            </ul>
-          </div>
-            
-          </div>
-        </div>
+         <div class="col-12 col-md-9 mx-auto mt-5 justify-content-start">
+                                            <div class="border border-1 card-plan rounded-12  selectable-col d-flex flex-wrap">
+                                                <div class="px-4 py-4 col-md-6 rounded-12-l " style="background-color: #F1ECFF;">
+                                                    <div class="d-flex justify-content-between">
+                                                    <span class="px-2 py-1 rounded-3 bg-warning text-dark fw-bolder fs-6">
+                                                        <i class="bi bi-lightning-charge-fill"></i> Pro
+                                                    </span>
+                                                    
+                                                </div>
+                                                <h2 class="fs-3 text-dark fw-bolder mt-3 text-start">Postulación Pro</h2>
+                                                <p class="fs-6 fw-light text-dark text-start">Mayor oportunidad mejorando la visibilidad de CV.</p>
+                                                <h3 class="fs-3 text-dark fw-bolder mt-4 text-start">$3.00</h3>
+                                                <button class="btn fw-bold btn-danger d-flex justify-content-center align-items-center gap-2 px-4 mt-4">
+                                                    
+                                                    Seleccionar
+                                                </button>
+                                                </div>
+                                                <div class="px-4 py-4 col-md-6">
+                                                    <ul class="d-flex flex-column gap-2">
+                                                        <li class="fs-6 fw-light text-dark text-start fw-bolder">Tu postulación tendrá posición priviligiada</li>
+                                                        <li class="fs-6 fw-light text-dark text-start">Te compartimos el correo del postulador</li>
+                                                        <li class="fs-6 fw-light text-dark text-start">Mayor probabilidad de que tu postulación sea vista y evaluada.</li>
+                                                        <li class="fs-6 fw-light text-dark text-start">Tamaño de CV hasta 10 MB máximo</li>
+                                                        
+                                                    </ul>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
       </div>
     </section>
     </main>

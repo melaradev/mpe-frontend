@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planes mi futuro empleo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <style>
+      option,
+      input,
+      select,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      a,
+      label,
+      span,
+      button,
+      p,
+      li {
+        font-family: "Mulish", sans-serif;
+      }
+      .violet_base {
+        color: #7b4efb;
+      }
+      .rounded-12 {
+        border-radius: 12px;
+      }
+      .btn-danger-ligth {
+        background: white;
+        border-color: #7b4efb;
+        border-width: 1px;
+        color: #7b4efb;
+        border-radius: 4px;
+        margin: 0;
+        outline: none;
+      }
+      .btn-danger-ligth:hover {
+        background-color: #7b4efb;
+        color: white;
+        transition-duration: 0.7s;
+      }
+      .tc_gray {
+        color: #828282;
+      }
+
+      .linea_dashboard {
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #8d49f7 0%, #6b53ff 100%);
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-left: 20px;
+      }
+      .text-gray {
+        color: #828282;
+      }
+      .card-postulation {
+        background-color: #f5f5f5;
+      }
+
+      .active-post {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 100%;
+        background-color: #7b4efb;
+        margin-right: 4px;
+      }
+
+      .validity {
+        background-color: #e6e6e6;
+      }
+
+      .text-xs {
+        font-size: 0.75rem;
+        line-height: 1rem;
+      }
+      .text-sm {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+      .icon_box {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 15px;
+        gap: 10px;
+        width: 42px;
+        height: 32px;
+        background: white;
+        border-radius: 5px;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        color: #4f4f4f;
+      }
+
+      .alert_pro {
+        background-color: #ffefbe;
+      }
+      .active_card_post {
+        border-left: 5px solid #7b4efb;
+      }
+
+      .btn-danger {
+        background: linear-gradient(90deg, #8d49f7 0%, #6b53ff 100%);
+        border-color: #8d49f7;
+        border-radius: 4px;
+        margin: 0;
+      }
+      .logo_pro_badge {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 100%;
+      }
+      .logo_pro_min {
+        width: 15px;
+        height: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 100%;
+      }
+
+      .nav-link.active {
+        border-bottom: 2px solid #7b4efb;
+      }
+
+      .nav.nav-underline {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .nav-item {
+        flex-shrink: 0; /* Evita que los elementos se reduzcan */
+      }
+
+      .nav-link {
+        display: inline-block;
+        padding: 0.5rem 1rem; /* Ajusta según tu diseño */
+      }
+
+      .nav::-webkit-scrollbar {
+        display: none; /* Oculta la barra de desplazamiento en navegadores basados en Webkit */
+      }
+
+      .custom-switch:checked {
+        background-color: #28a745;
+        border-color: #28a745;
+      }
+
+      /* Cambiar el color del círculo del switch */
+      .custom-switch:checked::before {
+        background-color: white;
+      }
+
+      @media (max-width: 768px) {
+        .nav-scroll {
+          display: flex;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-scroll .nav-item {
+          flex: 0 0 auto;
+        }
+
+        /* Ocultar los indicadores de scroll en navegadores compatibles */
+        .nav-scroll::-webkit-scrollbar {
+          display: none;
+        }
+        .nav-scroll {
+          -ms-overflow-style: none; /* Internet Explorer 10+ */
+          scrollbar-width: none; /* Firefox */
+        }
+      }
+
+      .overlay-card {
+        position: relative;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.6); /* Blanco translúcido */
+        z-index: 1;
+        border-radius: 0.75rem; /* Igual que la card */
+      }
+
+      .stop-card-free {
+        opacity: 0.4;
+      }
+
+      .divisor {
+        background: linear-gradient(90deg, #8d49f7 0%, #6b53ff 100%);
+        width: 100%;
+        height: 2px;
+      }
+
+      .edit_circle {
+        width: 44px;
+        height: 44px;
+        background: #f2f2f2;
+        border-radius: 50px;
+        padding-top: 8px;
+      }
+
+      .sub_box_candidato {
+        padding-left: 20px;
+        padding-right: 20px;
+        margin-bottom: 10px;
+        height: 60px;
+        background: #f8f9fa;
+        border-radius: 5px;
+      }
+
+      .linea_h_gris {
+        width: 100%;
+        height: 2px;
+        background: #6c757d;
+        opacity: 0.2;
+        margin-top: 30px;
+        margin-bottom: 30px;
+      }
+      .postulation-card {
+        background-color: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        transition: box-shadow 0.3s ease;
+      }
+
+      .postulation-card:hover {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+
+      .badge-postulation-regular {
+        background-color: #e8d5ff;
+        color: #212121;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .badge-postulation-pro {
+        background-color: #fff4cc;
+        color: #212121;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .badge-postulation-finalizada {
+        background-color: #f3f4f6;
+        color: #6b7280;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .postulation-title {
+        color: #7b4efb;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 8px 0 4px 0;
+        width: 75%;
+      }
+
+      .postulation-company {
+        color: #1f2937;
+        font-size: 0.75rem;
+        margin-bottom: 4px;
+        font-weight: 700;
+      }
+
+      .postulation-date {
+        color: #9ca3af;
+        font-size: 0.75rem;
+      }
+
+      .btn-contactar {
+        background: linear-gradient(90deg, #8d49f7 0%, #6b53ff 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .btn-contactar:hover {
+        transform: translateY(-1px);
+        color: white;
+      }
+
+      .recruiter-content > h5 {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .recruiter-info-right {
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 16px;
+        min-width: 200px;
+      }
+      /* Asegura que la columna derecha tenga padding interno */
+      .recruiter-info {
+        border-radius: 8px;
+        padding: 16px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+      }
+
+      .recruiter-name,
+      .recruiter-email {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+        font-size: 0.875rem;
+      }
+
+      .recruiter-email {
+        color: #7b4efb;
+        text-decoration: none;
+        word-break: break-all;
+      }
+
+      .recruiter-email:hover {
+        text-decoration: underline;
+      }
+
+      /* Mobile styles */
+      @media (max-width: 768px) {
+        .recruiter-info {
+          background-color: #f3f4f6; /* gris claro */
+          border: none;
+          border-radius: 8px;
+          padding: 12px;
+        }
+
+        /* Distribuir los textos en 2 columnas en mobile */
+        .recruiter-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+
+        .recruiter-name,
+        .recruiter-email {
+          margin-bottom: 0!important;
+          font-size: 0.8rem;
+        }
+        .postulation-title {
+            font-size: 1.2rem;
+            width: 100%;
+        }
+      }
+
+      .recruiter-title {
+        color: #1f2937;
+        font-size: 0.875rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .recruiter-name {
+        color: #1f2937;
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .recruiter-email {
+        color: #7b4efb;
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        word-break: break-all;
+      }
+
+      .recruiter-email:hover {
+        text-decoration: underline;
+      }
+
+      .btn-share {
+        background: transparent;
+        border: none;
+        color: #9ca3af;
+        padding: 4px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .btn-share:hover {
+        color: #7b4efb;
+      }
+
+      @media (max-width: 768px) {
+        .btn-contactar {
+          width: 100%;
+          justify-content: center;
+          margin-top: 12px;
+        }
+
+        .postulation-card .d-flex.justify-content-between {
+          flex-direction: column;
+        }
+      }
+      .border-collapse {
+        border-color: #6b53ff!important;
+      }
+    </style>
+    <div class="container py-lg-5 py-3">
+      <!-- <button class="btn bg-light text-dark">
+            <i class="bi bi-chevron-left me-2 text-secondary"></i> Perfil reclutador
+        </button>
+        <div class="col-md-12 mt-4">
+            <span class="px-2 py-1 rounded-3 bg-dark text-white fw-bolder text-xs">
+                Gratis
+            </span>
+            <h1 class=" fw-bolder fs-2 mt-2">Técnico de soporte</h1>
+            <p class=" text-gray mb-0 text-sm">24/04/25<span class="ms-4">San Salvador</span></p>
+        </div> -->
+      <div
+        class="mt-3 col-md-12 d-flex justify-content-center rounded-3 px-2 py-2 card-postulation"
+      >
+        <h1 class="fw-bolder fs-2 mt-2">Espacio Candidato</h1>
+      </div>
+
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="w-100 border px-3 py-3 rounded-3 mt-3 d-none d-lg-block">
+            <div class="row pb-2">
+              <div class="col-2">&nbsp;</div>
+              <div class="col-8 text-center">
+                <a href="/candidatos/foto">
+                  <img src="https://sv.mifuturoempleo.com/images/avatar.svg" />
+                </a>
+                <p class="violet_base fw-bolder">Laura Escobar</p>
+              </div>
+              <div class="col-2">
+                <a href="/candidatos/perfil">
+                  <div class="edit_circle text-center">
+                    <img
+                      src="https://sv.mifuturoempleo.com/icons/pencil.svg"
+                      alt="Modificar"
+                      width="20"
+                      height="20"
+                      class="filter_primary"
+                    />
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="w-full d-flex sub_box_candidato justify-content-between"
+            >
+              <div class="col-6 text-start fw-bolder align-self-center">
+                <p class="mb-0">Departamento</p>
+              </div>
+              <div class="col-6 text-end font_400_13 align-self-center">
+                <p class="mb-0">San Salvador</p>
+              </div>
+            </div>
+            <div
+              class="w-full d-flex sub_box_candidato justify-content-between"
+            >
+              <div class="col-6 text-start fw-bolder align-self-center">
+                <p class="mb-0">Fecha de nacimiento</p>
+              </div>
+              <div class="col-6 text-end font_400_13 align-self-center">
+                <p class="mb-0">31/08/1996</p>
+              </div>
+            </div>
+            <div
+              class="w-full d-flex sub_box_candidato justify-content-between"
+            >
+              <div class="col-6 text-start fw-bolder align-self-center">
+                <p class="mb-0">Género</p>
+              </div>
+              <div class="col-6 text-end font_400_13 align-self-center">
+                <p class="mb-0">Femenino</p>
+              </div>
+            </div>
+
+            <div class="linea_h_gris"></div>
+            <div class="w-full">
+              <h5 class="text-center fs-6 fw-bolder">Contraseña</h5>
+              <button class="btn btn-danger w-100 mt-4">
+                Cambiar contraseña
+              </button>
+            </div>
+
+            <div class="linea_h_gris"></div>
+            <div class="w-full">
+              <h5 class="text-center fs-6 fw-bolder">Datos de contacto</h5>
+              <div class="d-flex w-full mt-4 sub_box_candidato">
+                <div class="d-flex text-start font_400_13 align-self-center">
+                  <img
+                    src="https://sv.mifuturoempleo.com/icons/envelope.svg"
+                    alt="Email"
+                    width="24"
+                    height="24"
+                    class="me-2"
+                  />
+                  <p class="mb-0 text-sm">oscar.melara.dev@gmail.com</p>
+                </div>
+              </div>
+            </div>
+            <div class="linea_h_gris"></div>
+            <div class="w-full">
+              <h5 class="text-center fs-6 fw-bolder">Currículum</h5>
+              <div class="alert alert-primary" role="alert">
+                <div class="row d-flex justify-content-between">
+                  <div class="col-auto">
+                    <a
+                      href="/candidatos/cv/ver"
+                      class="alert-link no_bold text-sm fw-bolder text-decoration-none"
+                      >CV Octubre 2025</a
+                    >
+                  </div>
+                  <div class="col-auto">
+                    <a
+                      href="#"
+                      class="alert-link"
+                      data-bs-toggle="modal"
+                      data-bs-target="#BorrarCVModal"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-trash"
+                        viewBox="0 0 16 16"
+                      >
+                        <path
+                          d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"
+                        ></path>
+                        <path
+                          fill-rule="evenodd"
+                          d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"
+                        ></path>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-danger w-100">Cambiar CV</button>
+            </div>
+          </div>
+          <div
+            class="accordion accordion-flush d-block d-lg-none mt-3 border-b"
+            id="accordionFlushExample"
+          >
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-headingOne">
+                <button
+                  class="accordion-button collapsed d-flex justify-content-start align-items-center gap-2 border-bottom border-2 border-collapse"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#flush-collapseOne"
+                  aria-expanded="false"
+                  aria-controls="flush-collapseOne"
+                >
+                  <p class="fs-6 mb-0 text-uppercase text-gray">Mi Perfil</p>
+                </button>
+              </h2>
+
+              <div
+                id="flush-collapseOne"
+                class="accordion-collapse collapse py-3"
+                aria-labelledby="flush-headingOne"
+                data-bs-parent="#accordionFlushExample"
+              >
+                <div class="w-100 py-3">
+                  <div class="row pb-2">
+                    <div class="col-2">&nbsp;</div>
+                    <div class="col-8 text-center">
+                      <a href="/candidatos/foto">
+                        <img
+                          src="https://sv.mifuturoempleo.com/images/avatar.svg"
+                        />
+                      </a>
+                      <p class="violet_base fw-bolder">Laura Escobar</p>
+                    </div>
+                    <div class="col-2">
+                      <a href="/candidatos/perfil">
+                        <div class="edit_circle text-center">
+                          <img
+                            src="https://sv.mifuturoempleo.com/icons/pencil.svg"
+                            alt="Modificar"
+                            width="20"
+                            height="20"
+                            class="filter_primary"
+                          />
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                  <div
+                    class="w-full d-flex sub_box_candidato justify-content-between"
+                  >
+                    <div class="col-6 text-start fw-bolder align-self-center">
+                      <p class="mb-0">Departamento</p>
+                    </div>
+                    <div class="col-6 text-end font_400_13 align-self-center">
+                      <p class="mb-0">San Salvador</p>
+                    </div>
+                  </div>
+                  <div
+                    class="w-full d-flex sub_box_candidato justify-content-between"
+                  >
+                    <div class="col-6 text-start fw-bolder align-self-center">
+                      <p class="mb-0">Fecha de nacimiento</p>
+                    </div>
+                    <div class="col-6 text-end font_400_13 align-self-center">
+                      <p class="mb-0">31/08/1996</p>
+                    </div>
+                  </div>
+                  <div
+                    class="w-full d-flex sub_box_candidato justify-content-between"
+                  >
+                    <div class="col-6 text-start fw-bolder align-self-center">
+                      <p class="mb-0">Género</p>
+                    </div>
+                    <div class="col-6 text-end font_400_13 align-self-center">
+                      <p class="mb-0">Femenino</p>
+                    </div>
+                  </div>
+
+                  <div class="linea_h_gris"></div>
+                  <div class="w-full">
+                    <h5 class="text-center fs-6 fw-bolder">Contraseña</h5>
+                    <button class="btn btn-danger w-100 mt-4">
+                      Cambiar contraseña
+                    </button>
+                  </div>
+
+                  <div class="linea_h_gris"></div>
+                  <div class="w-full">
+                    <h5 class="text-center fs-6 fw-bolder">
+                      Datos de contacto
+                    </h5>
+                    <div class="d-flex w-full mt-4 sub_box_candidato">
+                      <div
+                        class="d-flex text-start font_400_13 align-self-center"
+                      >
+                        <img
+                          src="https://sv.mifuturoempleo.com/icons/envelope.svg"
+                          alt="Email"
+                          width="24"
+                          height="24"
+                          class="me-2"
+                        />
+                        <p class="mb-0 text-sm">oscar.melara.dev@gmail.com</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="linea_h_gris"></div>
+                  <div class="w-full">
+                    <h5 class="text-center fs-6 fw-bolder">Currículum</h5>
+                    <div class="alert alert-primary" role="alert">
+                      <div class="row d-flex justify-content-between">
+                        <div class="col-auto">
+                          <a
+                            href="/candidatos/cv/ver"
+                            class="alert-link no_bold text-sm fw-bolder text-decoration-none"
+                            >CV Octubre 2025</a
+                          >
+                        </div>
+                        <div class="col-auto">
+                          <a
+                            href="#"
+                            class="alert-link"
+                            data-bs-toggle="modal"
+                            data-bs-target="#BorrarCVModal"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              fill="currentColor"
+                              class="bi bi-trash"
+                              viewBox="0 0 16 16"
+                            >
+                              <path
+                                d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"
+                              ></path>
+                              <path
+                                fill-rule="evenodd"
+                                d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"
+                              ></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="btn btn-danger w-100">Cambiar CV</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 mt-3 mt-lg-0">
+          <div class="d-none d-lg-block">
+            <div class="w-100">
+              <h2 class="fs-5 text-uppercase">Mis postulaciones</h2>
+              <div class="divisor my-4"></div>
+              <div class="row row-cols-1 g-3">
+                <div class="col">
+                  <div class="postulation-card p-3">
+                    <div class="row g-3 align-items-start">
+                      <!-- Columna izquierda -->
+                      <div class="col-12 col-md-9">
+                        <p class="postulation-company mb-1">
+                          Coca Cola Company
+                        </p>
+                        <h3 class="postulation-title">
+                          Consultor de impuestos & servicios legales - Business
+                          Tax
+                        </h3>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                          <span class="badge-postulation-pro">
+                            Postulación pro
+                            <div class="logo_pro_badge bg-warning text-dark">
+                              <i class="bi bi-lightning-charge-fill"></i>
+                            </div>
+                          </span>
+                          <span class="postulation-date">hace 2 días</span>
+                        </div>
+                      </div>
+
+                      <!-- Columna derecha -->
+                      <div class="col-12 col-md-3 recruiter-info">
+                        <div class="recruiter-content">
+                          <h5>Reclutador</h5>
+                          <div class="recruiter-name">
+                            <i class="bi bi-person"></i>
+                            <p class="text-sm mb-0 text-gray">Álvaro Escobar</p>
+                          </div>
+                          <a
+                            href="mailto:aescobar@mfe.com"
+                            class="recruiter-email"
+                          >
+                            <i class="bi bi-envelope"></i>
+                            <p class="text-sm mb-0">aescobar@mfe.com</p>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="postulation-card p-3">
+                    <div class="row g-3 align-items-start">
+                      <!-- Columna izquierda -->
+                      <div class="col-12 col-md-8">
+                        <p class="postulation-company mb-1">
+                          Coca Cola Company
+                        </p>
+                        <h3 class="postulation-title">
+                          Consultor de impuestos & servicios legales - Business
+                          Tax
+                        </h3>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                          <span class="badge-postulation-regular"
+                            >Postulación regular</span
+                          >
+                          <span class="postulation-date">hace 2 días</span>
+                        </div>
+                      </div>
+
+                      <!-- Columna derecha -->
+                      <div
+                        class="col-12 col-md-4 d-flex align-items-end justify-content-center h-100"
+                      >
+                        <button
+                          class="btn fw-bold btn-danger w-100 d-flex justify-content-center align-items-center gap-2"
+                        >
+                          Contactar reclutador
+                          <div class="logo_pro_badge bg-warning text-dark">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="postulation-card p-3">
+                    <div class="row g-3 align-items-start">
+                      <!-- Columna izquierda -->
+                      <div class="col-12 col-md-8">
+                        <p class="postulation-company mb-1">
+                          Coca Cola Company
+                        </p>
+                        <h3 class="postulation-title">
+                          Consultor de impuestos & servicios legales - Business
+                          Tax
+                        </h3>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                          <span class="badge-postulation-finalizada"
+                            >Postulación finalizada</span
+                          >
+                          <span class="postulation-date">hace 2 días</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="accordion accordion-flush d-block d-lg-none border-b"
+          id="accordionPostulacioes"
+        >
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="flush-collapseTwocollapseTwo">
+              <button
+                class="accordion-button collapsed d-flex justify-content-start align-items-center gap-2 border-bottom border-2 border-collapse"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#flush-collapseTwo"
+                aria-expanded="false"
+                aria-controls="flush-collapseTwo"
+              >
+                <p class="fs-6 mb-0 text-uppercase text-gray">
+                  Mís postulaciones
+                </p>
+              </button>
+            </h2>
+
+            <div
+              id="flush-collapseTwo"
+              class="accordion-collapse collapse py-3 show"
+              aria-labelledby="flush-collapseTwo"
+              data-bs-parent="#accordionPostulacioes"
+            >
+              <div class="row row-cols-1 g-3">
+                <div class="col">
+                  <div class="postulation-card p-3">
+                    <div class="row g-3 align-items-start">
+                      <!-- Columna izquierda -->
+                      <div class="col-12 col-md-9">
+                        <p class="postulation-company mb-1">
+                          Coca Cola Company
+                        </p>
+                        <h3 class="postulation-title">
+                          Consultor de impuestos & servicios legales - Business
+                          Tax
+                        </h3>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                          <span class="badge-postulation-pro">
+                            Postulación pro
+                            <div class="logo_pro_badge bg-warning text-dark">
+                              <i class="bi bi-lightning-charge-fill"></i>
+                            </div>
+                          </span>
+                          <span class="postulation-date">hace 2 días</span>
+                        </div>
+                      </div>
+
+                      <!-- Columna derecha -->
+                      <div class="col-12 col-md-3 recruiter-info">
+                        <div class="recruiter-content">
+                          
+                          <div class="recruiter-name">
+                            <i class="bi bi-person"></i>
+                            <p class="text-sm mb-0 text-gray">Álvaro Escobar</p>
+                          </div>
+                          <a
+                            href="mailto:aescobar@mfe.com"
+                            class="recruiter-email"
+                          >
+                            <i class="bi bi-envelope"></i>
+                            <p class="text-sm mb-0">aescobar@mfe.com</p>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="postulation-card p-3">
+                    <div class="row g-3 align-items-start">
+                      <!-- Columna izquierda -->
+                      <div class="col-12 col-md-8">
+                        <p class="postulation-company mb-1">
+                          Coca Cola Company
+                        </p>
+                        <h3 class="postulation-title">
+                          Consultor de impuestos & servicios legales - Business
+                          Tax
+                        </h3>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                          <span class="badge-postulation-regular"
+                            >Postulación regular</span
+                          >
+                          <span class="postulation-date">hace 2 días</span>
+                        </div>
+                      </div>
+
+                      <!-- Columna derecha -->
+                      <div
+                        class="col-12 col-md-4 d-flex align-items-end justify-content-center h-100"
+                      >
+                        <button
+                          class="btn fw-bold btn-danger w-100 d-flex justify-content-center align-items-center gap-2"
+                        >
+                          Contactar reclutador
+                          <div class="logo_pro_badge bg-warning text-dark">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="postulation-card p-3">
+                    <div class="row g-3 align-items-start">
+                      <!-- Columna izquierda -->
+                      <div class="col-12 col-md-8">
+                        <p class="postulation-company mb-1">
+                          Coca Cola Company
+                        </p>
+                        <h3 class="postulation-title">
+                          Consultor de impuestos & servicios legales - Business
+                          Tax
+                        </h3>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                          <span class="badge-postulation-finalizada"
+                            >Postulación finalizada</span
+                          >
+                          <span class="postulation-date">hace 2 días</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      function toggleSwitch() {
+        const switchInput = document.getElementById("flexSwitchCheckChecked");
+        const switchLabel = document.getElementById("switchStatus");
+
+        if (switchInput.checked) {
+          switchLabel.textContent = "Activa";
+        } else {
+          switchLabel.textContent = "Inactiva";
+        }
+      }
+    </script>
+  </body>
+</html>
